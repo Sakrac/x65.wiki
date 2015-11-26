@@ -1,4 +1,27 @@
 ### Older Fixes
+* More DASM directives supported (ERR, DV, DS.B, DS.W, DS.L)
+* Removed the concept of linking by merging sections and instead keeping the sections separate and individually assigned memory addresses so they won't overlap.
+* Fixed up Merlin LNK directive to work with new linker
+* Fixed linker merged section reloc confusion.
+* -org command line argument to override the built-in assumption of org $1000, to avoid ever having to use the ORG directive inlined in code.
+* dump_x65 now shows the code offset of each section into the .x65 file which can be copied and pasted into the disassembler in case the object file assembler output needs to be inspected.
+* A linker export summary is shown when building binary fixed address, this shows how the linker re-arranged the sections in memory. The section addresses are also included in the .lst file even if the section didn't generate any listing information, such as included object files.
+* BSS sections are handled similar to CODE and DATA sections but will not write out BSS bytes at end of binary data. This should complete the section handling necessary to build a relocatable executable.
+* Replaced the fixed address linker so it doesn't merge sections but just assigns addresses. This is more similar to how a relocatable code loader would handle it. I may need to merge sections for OMF to reduce the number of code sections.
+* dc.t (3 bytes) dc.l (4 bytes) for data declaration
+* Linking of zero page / direct page sections
+* Added section types, should cover most intuitive formats (seg.type; segment name; segment "name": type; etc. etc.)
+* Changed the data for relocs to better match Apple II GS OMF format which also changes the object file format.
+* Added a disassembler (disassembler/x65dsasm.cpp)
+* % evaluates to the current end of scope instead of whatever scope ends first
+* rept crash fix if not resolved until assembly completed
+* rept and symbol reference with forward reference label was not taking section into account
+* Link append sections target confusion cleared up (caused crash/link errors/freeze)
+* XREF prevented linking with same name symbol included from .x65 object causing a linker failure
+* << was mistakenly interpreted as shift right
+* REPT is also a value that can be used in expressions as a repeat counter
+* LONG allows for adding 4 byte values like BYTE/WORD
+* Cycle listing for 65816 - required more complex visualization due to more than 1 cycle extra
 * Enabled EXT and CYC directive for merlin, accumulating cycle timing within scope (Hierarchical cycle timing in list file) / CYC...CYC (6502 only for now)
 * First pass cycle timing in listing file for 6502 targets
 * Enums can have comments
